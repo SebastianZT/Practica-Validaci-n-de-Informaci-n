@@ -1,0 +1,13 @@
+{
+    "name": "validacion-demo",
+    "version": "1.0.0",
+    "description": "Demo completa de validacion FrontEnd + BackEnd + humano",
+    "type": "module",
+    "main": "server.js",
+    "scripts": {
+        "dev": "node server.js"
+    },
+    "dependencies": {
+        "express": "^4.19.2"
+    }
+}

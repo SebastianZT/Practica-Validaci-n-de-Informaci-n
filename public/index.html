@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Validación de la Información</title>
+    <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+
+    <main class="card">
+        <h1>Registro</h1>
+        <p class="muted">Validación FrontEnd + BackEnd + Humano</p>
+
+        <form id="formRegistro" novalidate>
+
+            <label>
+                Nombre completo *
+                <input id="nombre" name="nombre" type="text" required minlength="3" maxlength="80" />
+                <small class="error" data-error-for="nombre"></small>
+            </label>
+
+            <label>
+                Correo electrónico *
+                <input id="email" name="email" type="email" required />
+                <small class="error" data-error-for="email"></small>
+            </label>
+
+            <label>
+                Teléfono (10 dígitos) *
+                <input id="telefono" name="telefono" type="tel" required pattern="^\d{10}$" />
+                <small class="error" data-error-for="telefono"></small>
+            </label>
+
+            <label>
+                Contraseña *
+                <input id="password" name="password" type="password" required
+                    pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$" />
+                <small class="error" data-error-for="password"></small>
+            </label>
+
+            <label>
+                Confirmar contraseña *
+                <input id="password2" name="password2" type="password" required />
+                <small class="error" data-error-for="password2"></small>
+            </label>
+
+            <label class="checkbox">
+                <input id="terminos" name="terminos" type="checkbox" required />
+                Acepto términos y condiciones *
+            </label>
+            <small class="error" data-error-for="terminos"></small>
+
+            <div class="honeypot">
+                <label>Deja vacío
+                    <input id="website" name="website" type="text" />
+                </label>
+            </div>
+
+            <section class="captcha">
+                <p><strong>Verificación:</strong></p>
+                <div class="row">
+                    <span id="captchaPregunta" class="pill"></span>
+                    <input id="captcha" type="text" required />
+                </div>
+                <small class="error" data-error-for="captcha"></small>
+            </section>
+
+            <button id="btnEnviar" type="submit">Crear cuenta</button>
+            <div id="status" class="status"></div>
+
+        </form>
+    </main>
+
+    <script src="./app.js"></script>
+</body>
+
+</html>
